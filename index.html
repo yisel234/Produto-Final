@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diário de Bordo - Robótica, Física e Tecnociência</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Links de atalho para leitores de tela -->
+  <a href="#conteudo-principal" class="sr-only sr-only-focusable">Pular para o conteúdo principal</a>
+
+  <header class="header-principal">
+    <div class="container header-container">
+      <div class="identificacao">
+        <h1>Diário de Bordo: Robótica e Tecnociência</h1>
+        <p><strong>Alunos:</strong> Equipe de Robótica Escolar</p>
+      </div>
+
+      <!-- Barra de Ferramentas de Acessibilidade -->
+      <nav aria-label="Ferramentas de Acessibilidade">
+        <ul class="barra-acessibilidade">
+          <li>
+            <button id="btn-aumentar" aria-label="Aumentar o tamanho da fonte">A+</button>
+          </li>
+          <li>
+            <button id="btn-diminuir" aria-label="Diminuir o tamanho da fonte">A-</button>
+          </li>
+          <li>
+            <button id="btn-contraste" aria-label="Alternar modo de alto contraste" aria-pressed="false">
+              Alto Contraste
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" tabindex="-1">
+    
+    <!-- Seção 1: Introdução -->
+    <section class="secao-introducao" aria-labelledby="titulo-intro">
+      <div class="container">
+        <h2 id="titulo-intro">Introdução e Objetivo Geral</h2>
+        <p>
+          Este diário de bordo documenta o aprendizado prático em Robótica, Física e Tecnociência.
+          O objetivo geral é explorar conceitos científicos fundamentais aplicando prototipagem eletrônica e programação.
+        </p>
+        <div class="reflexao-box">
+          <h3>Como a Ciência, Tecnologia e Inteligência Artificial contribuem para a visão?</h3>
+          <p>
+            A convergência entre física (óptica), engenharia de hardware e IA permite a criação de soluções assistivas avançadas,
+            desde óculos inteligentes que reconhecem textos e obstáculos até sistemas de inteligência artificial aplicados ao diagnóstico precoce de doenças oculares.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 2: Projetos -->
+    <section class="secao-projetos" aria-labelledby="titulo-projetos">
+      <div class="container">
+        <h2 id="titulo-projetos">Projetos Desenvolvidos</h2>
+        
+        <div class="grid-projetos">
+
+          <!-- Card 1: Disco de Newton -->
+          <article class="card-projeto" aria-labelledby="proj1-titulo">
+            <h3 id="proj1-titulo">1. Disco de Newton</h3>
+            <p><strong>Objetivo:</strong> Demonstrar a decomposição e recomposição da luz branca utilizando decomposição óptica em rotação.</p>
+            
+            <h4>Componentes Utilizados:</h4>
+            <ul>
+              <li>Motor DC 5V</li>
+              <li>Disco impresso com o espectro visível</li>
+              <li>Bateria ou fonte de alimentação</li>
+              <li>Interruptor simples</li>
+            </ul>
+
+            <figure class="midia-projeto">
+              <img src="disco-newton.jpg" alt="Disco circular dividido nas sete cores do arco-íris acoplado a um pequeno motor eletrônico.">
+              <figcaption>Protótipo do Disco de Newton montado para teste de rotação.</figcaption>
+            </figure>
+
+            <h4>Relato de Erros e Soluções:</h4>
+            <p><strong>Problema:</strong> O disco vibrava excessivamente e desacelerava.<br>
+            <strong>Solução:</strong> Reforçamos o centro do disco com acrílico e centralizamos o eixo do motor.</p>
+
+            <h4>Código de Controle:</h4>
+            <pre><code>// Controle do motor simples no Arduino
+void setup() {
+  pinMode(9, OUTPUT);
+}
+void loop() {
+  digitalWrite(9, HIGH);
+}</code></pre>
+
+            <h4>Ideia de Protótipo Acessível:</h4>
+            <p>Criar uma versão sonora que emita diferentes frequências de áudio proporcionalmente à velocidade de rotação do disco para usuários com deficiência visual.</p>
+          </article>
+
+          <!-- Card 2: LED Fade-in/Fade-out -->
+          <article class="card-projeto" aria-labelledby="proj2-titulo">
+            <h3 id="proj2-titulo">2. LED Fade-in / Fade-out</h3>
+            <p><strong>Objetivo:</strong> Controlar a intensidade luminosa de um LED utilizando variação de largura de pulso (PWM).</p>
+            
+            <h4>Componentes Utilizados:</h4>
+            <ul>
+              <li>1x Placa Arduino Uno</li>
+              <li>1x LED difuso</li>
+              <li>1x Resistor de 220 Ohms</li>
+              <li>Protoboard e Jumpers</li>
+            </ul>
+
+            <figure class="midia-projeto">
+              <img src="led-fade.jpg" alt="Circuito em protoboard mostrando um LED aceso conectado aos pinos PWM do Arduino.">
+              <figcaption>Montagem do circuito com controle de brilho via PWM.</figcaption>
+            </figure>
+
+            <h4>Relato de Erros e Soluções:</h4>
+            <p><strong>Problema:</strong> O LED não alterava o brilho, mantendo-se apenas aceso.<br>
+            <strong>Solução:</strong> Conectamos a perna do LED a um pino digital com suporte a PWM (marcado com ~).</p>
+
+            <h4>Código de Controle:</h4>
+            <pre><code>int led = 9;
+void setup() { pinMode(led, OUTPUT); }
+void loop() {
+  for (int i = 0; i &lt;= 255; i++) { analogWrite(led, i); delay(10); }
+  for (int i = 255; i &gt;= 0; i--) { analogWrite(led, i); delay(10); }
+}</code></pre>
+
+            <h4>Ideia de Protótipo Acessível:</h4>
+            <p>Implementar um bipe sonoro cuja intensidade ou tom suba e desça em sincronia com a variação do LED para acessibilidade auditiva.</p>
+          </article>
+
+          <!-- Card 3: LED RGB -->
+          <article class="card-projeto" aria-labelledby="proj3-titulo">
+            <h3 id="proj3-titulo">3. LED RGB</h3>
+            <p><strong>Objetivo:</strong> Misturar as cores primárias (Vermelho, Verde e Azul) para gerar espectros de cores secundárias.</p>
+            
+            <h4>Componentes Utilizados:</h4>
+            <ul>
+              <li>1x LED RGB Anodo Comum</li>
+              <li>3x Resistores de 220 Ohms</li>
+              <li>1x Arduino Uno</li>
+            </ul>
+
+            <figure class="midia-projeto">
+              <img src="led-rgb.jpg" alt="LED de quatro pernas emitindo luz azulina sobre uma protoboard.">
+              <figcaption>Circuito misturador de cores RGB em funcionamento.</figcaption>
+            </figure>
+
+            <h4>Relato de Erros e Soluções:</h4>
+            <p><strong>Problema:</strong> As cores geradas ficaram invertidas no código.<br>
+            <strong>Solução:</strong> O LED utilizado era Anodo Comum, exigindo sinal baixo (LOW) para acender cada cor.</p>
+
+            <h4>Código de Controle:</h4>
+            <pre><code>void setup() {
+  pinMode(9, OUTPUT); // Red
+  pinMode(10, OUTPUT); // Green
+  pinMode(11, OUTPUT); // Blue
+}
+void loop() {
+  analogWrite(9, 0);   // Liga Vermelho (Anodo Comum)
+  analogWrite(10, 255);
+}</code></pre>
+
+            <h4>Ideia de Protótipo Acessível:</h4>
+            <p>Sistema indicador de status com sintese de voz que anuncia a cor gerada em alto-falante.</p>
+          </article>
+
+          <!-- Card 4: Arco-íris -->
+          <article class="card-projeto" aria-labelledby="proj4-titulo">
+            <h3 id="proj4-titulo">4. Arco-íris (Fita LED Neopixel)</h3>
+            <p><strong>Objetivo:</strong> Programar transições graduais de cor ao longo de múltiplos LEDs em sequência.</p>
+            
+            <h4>Componentes Utilizados:</h4>
+            <ul>
+              <li>Fita de LED endereçável WS2812B</li>
+              <li>Fonte externa de 5V</li>
+              <li>Microcontrolador Arduino</li>
+            </ul>
+
+            <figure class="midia-projeto">
+              <img src="arco-iris.jpg" alt="Fita flexível de LEDs exibindo gradiente contínuo de cores do vermelho ao violeta.">
+              <figcaption>Sequência de LEDs exibindo animação gradiente.</figcaption>
+            </figure>
+
+            <h4>Relato de Erros e Soluções:</h4>
+            <p><strong>Problema:</strong> Os últimos LEDs da fita piscavam ou exibiam cores erradas.<br>
+            <strong>Solução:</strong> Adicionamos uma fonte externa de alimentação compartilhando o mesmo terra (GND) com o Arduino.</p>
+
+            <h4>Código de Controle:</h4>
+            <pre><code>// Utilizando biblioteca Adafruit_NeoPixel
+#include &lt;Adafruit_NeoPixel.h&gt;
+#define PIN 6
+#define NUMPIXELS 8
+Adafruit_NeoPixel pixels(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);
+void setup() { pixels.begin(); }</code></pre>
+
+            <h4>Ideia de Protótipo Acessível:</h4>
+            <p>Sinalizador de ambientes para pessoas surdas que utiliza padrões do arco-íris para alertas de emergência.</p>
+          </article>
+
+          <!-- Card 5: Semáforo Cruzamento -->
+          <article class="card-projeto" aria-labelledby="proj5-titulo">
+            <h3 id="proj5-titulo">5. Semáforo para Cruzamento</h3>
+            <p><strong>Objetivo:</strong> Simular o controle temporal de trânsito de veículos e pedestres.</p>
+            
+            <h4>Componentes Utilizados:</h4>
+            <ul>
+              <li>6x LEDs (2 Vermelhos, 2 Amarelos, 2 Verdes)</li>
+              <li>6x Resistores de 220 Ohms</li>
+              <li>1x Buzzer Passivo</li>
+            </ul>
+
+            <figure class="midia-projeto">
+              <img src="semaforo.jpg" alt="Maquete de cruzamento com LEDs vermelhos e verdes acesos em direções opostas.">
+              <figcaption>Simulação de semáforo duplo com temporização sincronizada.</figcaption>
+            </figure>
+
+            <h4>Relato de Erros e Soluções:</h4>
+            <p><strong>Problema:</strong> O tempo de travessia do pedestre era muito curto.<br>
+            <strong>Solução:</strong> Reajustamos as constantes de tempo no código baseando-nos em testes de caminhada.</p>
+
+            <h4>Código de Controle:</h4>
+            <pre><code>void loop() {
+  digitalWrite(13, HIGH); // Verde Carros
+  digitalWrite(8, HIGH);  // Vermelho Pedestres
+  delay(5000);
+}</code></pre>
+
+            <h4>Ideia de Protótipo Acessível:</h4>
+            <p>Inclusão de aviso sonoro intermitente (buzzer com frequência adaptada) para orientação segura de pessoas cegas na travessia.</p>
+          </article>
+
+          <!-- Card 6: Sensor de Movimento -->
+          <article class="card-projeto" aria-labelledby="proj6-titulo">
+            <h3 id="proj6-titulo">6. Sensor de Movimento (PIR)</h3>
+            <p><strong>Objetivo:</strong> Detectar presença e movimentação no ambiente acionando alertas.</p>
+            
+            <h4>Componentes Utilizados:</h4>
+            <ul>
+              <li>1x Sensor Ultrassônico ou PIR</li>
+              <li>1x Buzzer</li>
+              <li>1x LED de Alerta</li>
+            </ul>
+
+            <figure class="midia-projeto">
+              <img src="sensor-movimento.jpg" alt="Módulo sensor PIR com cúpula branca plástica conectado a placa de ensaio.">
+              <figcaption>Módulo de detecção de movimento acoplado ao circuito de alerta.</figcaption>
+            </figure>
+
+            <h4>Relato de Erros e Soluções:</h4>
+            <p><strong>Problema:</strong> Disparos falsos frequentes sem presença de pessoas.<br>
+            <strong>Solução:</strong> Ajustamos a sensibilidade e o tempo de retardo nos potenciômetros do próprio módulo PIR.</p>
+
+            <h4>Código de Controle:</h4>
+            <pre><code>int sensor = 2;
+void setup() { pinMode(sensor, INPUT); }
+void loop() {
+  int estado = digitalRead(sensor);
+  if (estado == HIGH) { /* Alerta */ }
+}</code></pre>
+
+            <h4>Ideia de Protótipo Acessível:</h4>
+            <p>Bengala inteligente com resposta tátil (vibração) acionada conforme a proximidade detectada pelo sensor.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-principal">
+    <div class="container">
+      <p>&copy; 2026 Diário de Bordo Escolar - Projeto de Acessibilidade e Robótica.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
