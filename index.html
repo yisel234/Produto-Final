@@ -9,13 +9,13 @@
 <body>
 
   <!-- Links de atalho para leitores de tela -->
-  <a href="#conteudo-principal" class="sr-only sr-only-focusable">Pular para o conteúdo principal</a>
+  <a href="Trabalho Final" class="sr-only sr-only-focusable">Pular para o conteúdo principal</a>
 
   <header class="header-principal">
     <div class="container header-container">
       <div class="identificacao">
         <h1>Diário de Bordo: Robótica e Tecnociência</h1>
-        <p><strong>Alunos:</strong> Equipe de Robótica Escolar</p>
+        <p><strong>Alunos: Yisel Romeo e Diego Jimenez</strong> Equipe de Robótica Escolar</p>
       </div>
 
       <!-- Barra de Ferramentas de Acessibilidade -->
@@ -64,22 +64,22 @@
         
         <div class="grid-projetos">
 
-          <!-- Card 1: Disco de Newton -->
+          <!-- Card 1: LED Fade-in / Fade-out -->
           <article class="card-projeto" aria-labelledby="proj1-titulo">
-            <h3 id="proj1-titulo">1. Disco de Newton</h3>
-            <p><strong>Objetivo:</strong> Demonstrar a decomposição e recomposição da luz branca utilizando decomposição óptica em rotação.</p>
+            <h3 id="proj1-titulo">1.LED Fade-in / Fade-out </h3>
+            <p><strong>Objetivo:</strong> Controlar a intensidade luminosa de um LED utilizando potenciômetros para cambiar o color e a intenidade.</p>
             
             <h4>Componentes Utilizados:</h4>
             <ul>
-              <li>Motor DC 5V</li>
-              <li>Disco impresso com o espectro visível</li>
-              <li>Bateria ou fonte de alimentação</li>
-              <li>Interruptor simples</li>
+              <li>Placa Arduino Uno</li>
+              <li>Photoboard</li>
+              <li>4LEDs</li>
+              <li>Potenciômetro</li>
             </ul>
 
             <figure class="midia-projeto">
-              <img src="" alt="Disco circular dividido nas sete cores do arco-íris acoplado a um pequeno motor eletrônico.">
-              <figcaption>Protótipo do Disco de Newton montado para teste de rotação.</figcaption>
+              <img src="f" alt="Circuito clássico de Potenciômetro controlando LEDs com Adruino.">
+              <figcaption>Protótipo do Control de LEDs montado para teste.</figcaption>
             </figure>
 
             <video controls width="100%" aria-label="Demonstração em vídeo do circuito funcionando">
@@ -88,18 +88,54 @@
             </video>
 
             <h4>Relato de Erros e Soluções:</h4>
-            <p><strong>Problema:</strong> O disco vibrava excessivamente e desacelerava.<br>
-            <strong>Solução:</strong> Reforçamos o centro do disco com acrílico e centralizamos o eixo do motor.</p>
+            <p><strong>Problema:</strong> Ningum. <br>
+            <strong>Solução:</strong> Ningum.</p>
 
             <h4>Código de Controle:</h4>
-            <pre><code>// Controle do motor simples no Arduino
-void setup() {
-  pinMode(9, OUTPUT);
-}
-void loop() {
-  digitalWrite(9, HIGH);
-}</code></pre>
+            // Definición de pines PWM para el LED RGB
+const int PIN_ROJO = 9;
+const int PIN_VERDE = 10;
+const int PIN_AZUL = 11;
+const int PIN_POT = A0;
 
+void setup() {
+  pinMode(PIN_ROJO, OUTPUT);
+  pinMode(PIN_VERDE, OUTPUT);
+  pinMode(PIN_AZUL, OUTPUT);
+}
+
+void loop() {
+  // Leer el potenciómetro y mapear a un ángulo de color (0 a 360)
+  int valorPot = analogRead(PIN_POT);
+  int matiz = map(valorPot, 0, 1023, 0, 360);
+
+  // Convertir el matiz (Hue) a valores RGB
+  fijarColorHSV(matiz);
+}
+
+// Función que calcula las proporciones de Rojo, Verde y Azul según el ángulo
+void fijarColorHSV(int matiz) {
+  int r, g, b;
+
+  if (matiz < 120) {
+    r = map(matiz, 0, 120, 255, 0);
+    g = map(matiz, 0, 120, 0, 255);
+    b = 0;
+  } else if (matiz < 240) {
+    r = 0;
+    g = map(matiz, 120, 240, 255, 0);
+    b = map(matiz, 120, 240, 0, 255);
+  } else {
+    r = map(matiz, 240, 360, 0, 255);
+    g = 0;
+    b = map(matiz, 240, 360, 255, 0);
+  }
+
+  // Si usas un LED de Ánodo Común, cambia los valores por (255 - color)
+  analogWrite(PIN_ROJO, r);
+  analogWrite(PIN_VERDE, g);
+  analogWrite(PIN_AZUL, b);
+}
             <h4>Ideia de Protótipo Acessível:</h4>
             <p>Criar uma versão sonora que emita diferentes frequências de áudio proporcionalmente à velocidade de rotação do disco para usuários com deficiência visual.</p>
           </article>
